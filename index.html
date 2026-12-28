@@ -274,10 +274,10 @@ function riepilogo(){
   };
 }
 
-// Apertura con i dati già capiti dal bot: #codice&chiave=valore&...
+// Apertura con i dati già capiti dal bot: #codice&chiave=valore&... Telegram in fondo aggiunge i suoi, con & oppure ?
 (function(){
   const testo=x=>{try{return decodeURIComponent(x)}catch{return ""}};
-  const [codice,...resto]=location.hash.slice(1).split("&");
+  const [codice,...resto]=location.hash.slice(1).split(/[&?]/);
   r=ROUTINE.find(x=>x.codice===codice)||null;
   if(r){
     for(const p of resto){
